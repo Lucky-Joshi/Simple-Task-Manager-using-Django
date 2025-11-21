@@ -1,0 +1,44 @@
+﻿{% extends 'base.html' %}
+
+{% block title %}Dashboard - Task Manager{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="dashboard-header">
+    <h2>My Tasks</h2>
+    <a href="{% url 'create_task' %}" class="btn btn-primary">+ Add New Task</a>
+  </div>
+
+  {% if tasks %}
+  <div class="tasks-grid">
+    {% for task in tasks %}
+    <div class="task-card {% if task.completed %}completed{% endif %}">
+      <div class="task-header">
+        <h3>{{ task.title }}</h3>
+        <span class="task-status">
+          {% if task.completed %}
+           Completed
+          {% else %}
+           Pending
+          {% endif %}
+        </span>
+      </div>
+      <p class="task-description">{{ task.description|default:"No description" }}</p>
+      <div class="task-meta">
+        <small>Created: {{ task.created_at|date:"M d, Y" }}</small>
+      </div>
+      <div class="task-actions">
+        <a href="{% url 'edit_task' task.id %}" class="btn btn-secondary">Edit</a>
+        <a href="{% url 'delete_task' task.id %}" class="btn btn-danger">Delete</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <p>No tasks yet. Create your first task to get started!</p>
+    <a href="{% url 'create_task' %}" class="btn btn-primary">Create Task</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+﻿{% extends 'base.html' %}
+
+{% block title %}{{ action }} Task - Task Manager{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="form-container">
+    <h2>{{ action }} Task</h2>
+    <form method="post" class="task-form">
+      {% csrf_token %}
+      {% for field in form %}
+      <div class="form-group">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% if field.errors %}
+        <div class="field-errors">
+          {% for error in field.errors %}
+          <p class="error-text">{{ error }}</p>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+      {% endfor %}
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">{{ action }} Task</button>
+        <a href="{% url 'dashboard' %}" class="btn btn-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
